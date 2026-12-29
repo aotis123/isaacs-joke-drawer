@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142644">
+<title>Isaac’s Joke Drawer — 500 questionable jokes</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #142644;
+    --blue: #2756dc;
+    --paper: #f4f7f6;
+    --mist: #dce8ec;
+    --acid: #d9f36a;
+    --muted: #596b7c;
+    --line: #c4d1d5;
+    --white: #fff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--mist); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  .masthead { background: var(--ink); color: var(--paper); padding: 20px clamp(20px, 5.5vw, 88px) 68px; }
+  .topline { display: flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 1320px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,.24); padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .035em; }
+  .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; background: var(--acid); color: var(--ink); font-weight: 900; font-size: 17px; transform: rotate(-6deg); }
+  .topline nav { display: flex; gap: 24px; font-size: 13px; }
+  .topline nav a { text-decoration: none; opacity: .78; }
+  .topline nav a:hover, .topline nav a:focus-visible { color: var(--acid); opacity: 1; }
+  .hero { max-width: 1320px; margin: 0 auto; padding: 54px 0 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(310px, .88fr); gap: clamp(32px, 7vw, 108px); align-items: center; }
+  .intro { max-width: 720px; }
+  .eyebrow { margin: 0 0 14px; color: var(--acid); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0; max-width: 740px; font-family: "Arial Narrow", Impact, Haettenschweiler, sans-serif; font-size: clamp(4.2rem, 9vw, 8.8rem); line-height: .84; letter-spacing: -.065em; font-weight: 900; }
+  .hero-copy { max-width: 460px; margin: 26px 0 0; color: #c5d1e0; font: 18px/1.5 Georgia, "Times New Roman", serif; }
+  .hero-copy strong { color: var(--white); font-weight: 400; }
+  .sample { position: relative; background: var(--acid); color: var(--ink); padding: clamp(24px, 3.5vw, 42px); min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(1deg); }
+  .sample::before { content: ""; position: absolute; inset: 9px; border: 1px dashed rgba(20,38,68,.35); pointer-events: none; }
+  .sample-label { position: relative; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .sample-text { position: relative; margin: 30px 0; max-width: 430px; font: 700 clamp(1.45rem, 2.6vw, 2.1rem)/1.23 Georgia, "Times New Roman", serif; }
+  .sample-footer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 12px; font-weight: 700; }
+  .shuffle { border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 10px 13px; font-weight: 700; }
+  .shuffle:hover { background: var(--ink); color: var(--acid); }
+  .archive { padding: 53px clamp(20px, 5.5vw, 88px) 74px; }
+  .archive-inner { max-width: 1320px; margin: 0 auto; }
+  .archive-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; border-bottom: 2px solid var(--ink); padding-bottom: 17px; }
+  .archive-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1; letter-spacing: -.045em; }
+  .archive-heading p { margin: 0 0 2px; color: var(--muted); font-size: 13px; }
+  .controls { display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 17px 22px; padding: 23px 0 18px; align-items: start; }
+  .search-wrap { position: relative; }
+  .search-wrap label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
+  .search-wrap input { width: 100%; min-height: 44px; border: 1px solid #aab9c1; border-radius: 0; background: var(--paper); color: var(--ink); padding: 0 14px; outline: none; }
+  .search-wrap input:focus-visible { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(39,86,220,.2); }
+  .category-wrap { grid-column: 1 / -1; }
+  .category-wrap > span { display: block; margin-bottom: 9px; font-size: 12px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { border: 1px solid #aab9c1; border-radius: 0; background: transparent; color: var(--ink); padding: 8px 11px; font-size: 12px; }
+  .chip:hover { border-color: var(--blue); color: var(--blue); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .results-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .joke-list { border-top: 1px solid var(--ink); }
+  .joke-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 132px; align-items: start; gap: 16px; border-bottom: 1px solid var(--line); padding: 18px 0 19px; }
+  .joke-no { padding-top: 2px; color: var(--blue); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .joke-copy { margin: 0; max-width: 760px; font: 18px/1.48 Georgia, "Times New Roman", serif; }
+  .joke-category { justify-self: end; border: 1px solid #b8c5c9; padding: 5px 8px; color: var(--muted); font-size: 10px; line-height: 1.2; text-align: center; }
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 20px; }
+  .page-info { color: var(--muted); font-size: 12px; }
+  .page-actions { display: flex; gap: 8px; }
+  .page-button { min-width: 88px; border: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); padding: 10px 13px; font-weight: 700; }
+  .page-button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .page-button:disabled { opacity: .4; cursor: default; }
+  .empty { border-top: 1px solid var(--ink); padding: 30px 0; font: 18px/1.5 Georgia, "Times New Roman", serif; }
+  footer { background: var(--ink); color: #c5d1e0; padding: 21px clamp(20px, 5.5vw, 88px); font-size: 12px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; max-width: 1320px; margin: 0 auto; }
+  .footer-inner strong { color: var(--acid); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .masthead :focus-visible { outline-color: var(--acid); }
+  @media (max-width: 780px) {
+    .masthead { padding-bottom: 48px; }
+    .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 40px; }
+    h1 { font-size: clamp(4.2rem, 18vw, 7.5rem); }
+    .sample { min-height: 230px; max-width: 560px; }
+    .controls { grid-template-columns: 1fr; }
+    .category-wrap { grid-column: auto; }
+    .archive-heading { display: block; }
+    .archive-heading p { margin-top: 10px; }
+    .joke-row { grid-template-columns: 43px minmax(0, 1fr); gap: 10px; }
+    .joke-category { grid-column: 2; justify-self: start; margin-top: -2px; }
+  }
+  @media (max-width: 460px) {
+    .topline nav { gap: 14px; }
+    .brand { font-size: 11px; }
+    .hero-copy { font-size: 16px; }
+    .archive { padding-top: 40px; }
+    .joke-copy { font-size: 16px; }
+    .footer-inner { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="topline">
+    <a class="brand" href="#top" aria-label="Isaac’s Joke Drawer home"><span class="brand-mark">I</span><span>ISAAC’S JOKE DRAWER</span></a>
+    <nav aria-label="Main navigation"><a href="#archive">The archive</a><a href="#about">About Isaac</a></nav>
+  </div>
+  <section class="hero" id="top" aria-labelledby="main-title">
+    <div class="intro">
+      <p class="eyebrow">A highly unofficial comedy collection</p>
+      <h1 id="main-title">Isaac’s<br>joke drawer</h1>
+      <p class="hero-copy"><strong>Isaac has a joke for every occasion.</strong> The occasion is usually an awkward silence. Browse 500 efforts that prove confidence is not the same as timing.</p>
+    </div>
+    <aside class="sample" aria-live="polite" aria-label="A random Isaac joke">
+      <div class="sample-label">Fresh from the drawer · Isaac’s pick</div>
+      <p class="sample-text" id="featured-joke">Loading Isaac’s finest work…</p>
+      <div class="sample-footer"><span id="featured-category">Joke number —</span><button class="shuffle" id="shuffle" type="button">Another one</button></div>
+    </aside>
+  </section>
+</header>
+<main class="archive" id="archive">
+  <div class="archive-inner">
+    <div class="archive-heading">
+      <h2>The complete collection</h2>
+      <p>500 jokes. A concerning number of groans.</p>
+    </div>
+    <div class="controls">
+      <div class="search-wrap"><label for="search">Search the drawer</label><input id="search" type="search" placeholder="Try “pigeon” or “meeting”" autocomplete="off"></div>
+      <div class="category-wrap"><span>Pick a drawer</span><div class="chips" id="chips" aria-label="Filter jokes by category"></div></div>
+    </div>
+    <div class="results-line"><span id="result-count" aria-live="polite">Showing jokes</span><span>Filed by Isaac, alphabetized by absolutely nothing</span></div>
+    <div class="joke-list" id="joke-list" aria-live="polite"></div>
+    <div class="pager"><span class="page-info" id="page-info"></span><div class="page-actions"><button class="page-button" id="previous" type="button">Previous</button><button class="page-button" id="next" type="button">Next</button></div></div>
+  </div>
+</main>
+<footer id="about"><div class="footer-inner"><span><strong>About Isaac:</strong> Nice guy. Unreliable punchlines.</span><span>Curated with confidence, not quality control.</span></div></footer>
+<script>
+(() => {
+  const collections = [
+    { name: "Kitchen", items: ["toast", "noodle", "lemon", "kettle", "waffle", "pickle", "carrot", "muffin", "spoon", "cheese"], lines: [
+      "Why did the {item} get promoted? It always brought something to the table.",
+      "Isaac asked the {item} for its best material. It said, “I’m still working on the recipe.”",
+      "The {item} tried stand-up. The set was half-baked, but the crowd was full.",
+      "Isaac told the {item} to spice up its act. It shook nervously.",
+      "The {item} joined a band. Its opening number was called “A Little More Thyme.”"
+    ]},
+    { name: "Office", items: ["stapler", "paperclip", "folder", "pencil", "eraser", "envelope", "calendar", "sticky note", "ruler", "hole punch"], lines: [
+      "Isaac asked the {item} to punch up a joke. It took the request very literally.",
+      "The {item} tried open-mic night. It was a very brief meeting.",
+      "Isaac filed the {item}’s comedy set under “needs more work.”",
+      "The {item} wanted a raise. Isaac said the joke already had one.",
+      "The {item} started a comedy club. The first rule was: please keep this brief."
+    ]},
+    { name: "Technology", items: ["laptop", "mouse", "router", "printer", "keyboard", "webcam", "battery", "headphone", "tablet", "calculator"], lines: [
+      "Isaac asked the {item} for a joke. It froze before the punchline.",
+      "The {item} tried comedy online. It got one like from Isaac’s mom.",
+      "The {item} had a great punchline, but it needed to reboot first.",
+      "Isaac said the {item}’s joke was buggy. The {item} called that a feature.",
+      "The {item} started a band. Its first hit had excellent connection, no chorus."
+    ]},
+    { name: "Animals", items: ["pigeon", "otter", "llama", "snail", "raccoon", "duck", "hedgehog", "crab", "moth", "yak"], lines: [
+      "Isaac asked the {item} to tell a joke. The silence was called “deadpan.”",
+      "The {item} tried improv. It had a pretty wild opening, then wandered off.",
+      "The {item} joined a comedy tour. It was a traveling show, technically.",
+      "Isaac gave the {item} a tiny microphone. Reviews said the set was small but loud.",
+      "The {item} said it had a tail of two jokes. Isaac asked if either one was good."
+    ]},
+    { name: "School", items: ["backpack", "chalk", "globe", "notebook", "lunchbox", "scissors", "marker", "desk", "quiz", "school bell"], lines: [
+      "The {item} told a joke in class. Isaac gave it partial credit for trying.",
+      "Isaac asked the {item} to study comedy. It said, “I’ll wing it.”",
+      "The {item} got an A in timing. The joke arrived next semester.",
+      "The {item} started a study group for punchlines. Nobody did the reading.",
+      "The {item} raised its hand to tell a joke. The teacher called on someone funnier."
+    ]},
+    { name: "Travel", items: ["suitcase", "map", "compass", "train", "canoe", "passport", "bicycle", "tent", "taxi", "sandwich bag"], lines: [
+      "Isaac asked the {item} for directions to a good joke. It took a wrong turn.",
+      "The {item} packed for a comedy tour. It brought everything except a punchline.",
+      "The {item} wanted to go somewhere funny. Isaac said, “Try the next page.”",
+      "The {item} started a travel blog. Every post had a long setup and no destination.",
+      "The {item} told a joke on the road. It got lost between the setup and the end."
+    ]},
+    { name: "Weather", items: ["cloud", "raindrop", "snowflake", "wind", "rainbow", "puddle", "umbrella", "thermometer", "fog", "hailstone"], lines: [
+      "The {item} tried comedy. The forecast called for scattered groans.",
+      "Isaac asked the {item} to brighten the room. It made a weak forecast.",
+      "The {item} had a joke about the weather. It was mostly a chance of maybe.",
+      "The {item} got a laugh once. Isaac said it must be a sunny day somewhere.",
+      "The {item} told a joke so dry that the umbrella left early."
+    ]},
+    { name: "Music", items: ["tambourine", "cello", "kazoo", "piano", "triangle", "flute", "drum", "violin", "metronome", "saxophone"], lines: [
+      "The {item} tried stand-up. Its delivery was a little off-key.",
+      "Isaac asked the {item} for a punchline. It gave him a long intro instead.",
+      "The {item} formed a comedy duo with Isaac. The silence was their opening act.",
+      "The {item} said the joke needed rhythm. Isaac clapped on the wrong beat.",
+      "The {item} got one laugh and called it a sold-out tour."
+    ]},
+    { name: "Space", items: ["comet", "moon", "asteroid", "spacesuit", "satellite", "rocket", "alien", "meteor", "telescope", "planet"], lines: [
+      "The {item} told a joke from space. The punchline took ages to land.",
+      "Isaac asked the {item} for a stellar joke. It said, “I’m still orbiting the idea.”",
+      "The {item} tried open-mic night. There was no atmosphere.",
+      "The {item} went looking for intelligent humor. It came back with Isaac.",
+      "The {item}’s comedy set was out of this world. So was the audience’s patience."
+    ]},
+    { name: "Home", items: ["sofa", "lamp", "doormat", "toaster", "curtain", "broom", "pillow", "clock", "doorbell", "plant pot"], lines: [
+      "Isaac asked the {item} to lighten the mood. It just sat there.",
+      "The {item} tried a joke at home. The house was quiet, which felt familiar.",
+      "The {item} started a podcast. Every episode was just a setup around the house.",
+      "Isaac gave the {item} a standing ovation. It still didn’t move.",
+      "The {item} said the punchline was right at home. Isaac checked every room."
+    ]}
+  ];
+
+  const jokes = [];
+  collections.forEach((collection) => {
+    collection.items.forEach((item) => {
+      collection.lines.forEach((line) => {
+        jokes.push({ id: jokes.length + 1, category: collection.name, text: line.replaceAll("{item}", item) });
+      });
+    });
+  });
+  if (jokes.length !== 500) throw new Error(`Expected 500 jokes; found ${jokes.length}.`);
+
+  const pageSize = 24;
+  let activeCategory = "All";
+  let currentPage = 0;
+  const list = document.getElementById("joke-list");
+  const search = document.getElementById("search");
+  const chips = document.getElementById("chips");
+  const count = document.getElementById("result-count");
+  const pageInfo = document.getElementById("page-info");
+  const previous = document.getElementById("previous");
+  const next = document.getElementById("next");
+
+  ["All", ...collections.map((collection) => collection.name)].forEach((name) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", name === activeCategory ? "true" : "false");
+    button.addEventListener("click", () => {
+      activeCategory = name;
+      currentPage = 0;
+      chips.querySelectorAll("button").forEach((chip) => chip.setAttribute("aria-pressed", chip.textContent === name ? "true" : "false"));
+      render();
+    });
+    chips.appendChild(button);
+  });
+
+  const filteredJokes = () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    return jokes.filter((joke) => (activeCategory === "All" || joke.category === activeCategory) && (!query || `${joke.text} ${joke.category} ${joke.id}`.toLocaleLowerCase().includes(query)));
+  };
+
+  function render() {
+    const filtered = filteredJokes();
+    const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+    currentPage = Math.min(currentPage, pageCount - 1);
+    const visible = filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+    list.replaceChildren();
+    if (visible.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "No jokes in this drawer. Isaac is probably relieved. Try another search.";
+      list.appendChild(empty);
+    } else {
+      visible.forEach((joke) => {
+        const row = document.createElement("article");
+        row.className = "joke-row";
+        const number = document.createElement("span");
+        number.className = "joke-no";
+        number.textContent = `#${String(joke.id).padStart(3, "0")}`;
+        const text = document.createElement("p");
+        text.className = "joke-copy";
+        text.textContent = joke.text;
+        const category = document.createElement("span");
+        category.className = "joke-category";
+        category.textContent = joke.category;
+        row.append(number, text, category);
+        list.appendChild(row);
+      });
+    }
+    count.textContent = `${filtered.length} ${filtered.length === 1 ? "joke" : "jokes"} found`;
+    pageInfo.textContent = filtered.length ? `Page ${currentPage + 1} of ${pageCount}` : "Nothing to file";
+    previous.disabled = currentPage === 0 || filtered.length === 0;
+    next.disabled = currentPage >= pageCount - 1 || filtered.length === 0;
+  }
+
+  function featureRandom() {
+    const joke = jokes[Math.floor(Math.random() * jokes.length)];
+    document.getElementById("featured-joke").textContent = joke.text;
+    document.getElementById("featured-category").textContent = `Joke #${String(joke.id).padStart(3, "0")} · ${joke.category}`;
+  }
+
+  search.addEventListener("input", () => { currentPage = 0; render(); });
+  previous.addEventListener("click", () => { currentPage -= 1; render(); });
+  next.addEventListener("click", () => { currentPage += 1; render(); });
+  document.getElementById("shuffle").addEventListener("click", featureRandom);
+  featureRandom();
+  render();
+})();
+</script>
+</body>
+</html>
